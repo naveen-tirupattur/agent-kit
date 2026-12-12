@@ -47,13 +47,14 @@ changes on demand.
 ## Contracts & rollback
 
 - Global agent config: `~/.codex/AGENTS.md` becomes a symlink (old file kept as `AGENTS.md.bak`); `~/.claude/CLAUDE.md` created once (none exists today) and never overwritten by later runs; `src/CLAUDE.md` moved to `src/CLAUDE.md.bak`; skill symlinks in `~/.claude/skills/` and `~/.codex/skills/`.
-- Rollback: `install.sh --uninstall` removes the links, moves `~/.claude/CLAUDE.md` aside (so edits are not lost), and restores the backups.
+- Install record: `~/.agent-kit-state` lists every backup, link and created file; uninstall reverses only those.
+- Rollback: `install.sh --uninstall` removes the recorded links, moves a `~/.claude/CLAUDE.md` it created aside to a timestamped name (so edits are not lost), and restores the recorded backups.
 
 ## Done when
 
 - [x] New Claude Code and Codex sessions, one in feedwise and one in `~` (outside `~/src`), all quote the shared commit rule when asked; the Claude ones also quote the Fable rule.
 - [x] Both skills are listed in Claude Code and in Codex.
-- [ ] `explain-diff` on feedwise's merged T-035 change gives every section, each claim with a `file:line`. *(Partial: all sections, honest about what it skipped, but on this 19-file change many items cite a file without a line.)*
+- [x] `explain-diff` on feedwise's merged T-035 change gives every section, each claim with a `file:line`. *(First run: 5 line refs, many items file-only. After the review fix: 25 refs, every walkthrough item has one; files only grepped are marked so. That run's `git show` was blocked by the test's `claude -p` permissions, so it read the current files, which match the commit.)*
 - [x] `visual-explainer` on one feedwise code path writes an HTML file that opens with no console errors and zero network requests.
 - [x] `install.sh` run twice changes nothing the second time; `--uninstall` restores the old `~/.codex/AGENTS.md`. *(Uninstall checked in a sandbox home with copies of the real files: restored byte-identical.)*
 - [x] Shared AGENTS.md has no provider or model names (`grep -iE 'claude|codex|gpt|opus|sonnet'` finds nothing).
@@ -68,13 +69,12 @@ changes on demand.
 ## Trial record
 
 Pre-filled by the agent at handoff; finalized when accepted (write `unknown` rather than guessing).
-- Agent / model & reviewer: main session Opus 5.5 (task, AGENTS.md, skills, review); `install.sh` by a haiku subagent; checks run as fresh `claude -p --model sonnet` and `codex exec -m gpt-6.2-sol` sessions. Independent review: not yet run.
+- Agent / model & reviewer: main session Opus 5.5 (task, AGENTS.md, skills, review); `install.sh` by a haiku subagent; checks run as fresh `claude -p --model sonnet` and `codex exec -m gpt-6.2-sol` sessions. Independent review: Codex review (`gpt-6.2-sol`) of `main...HEAD`.
 - Active time / rough cost: unknown.
-- Repair rounds before acceptance: 0 so far.
-- Review findings that changed code: none yet. Main-session review of `install.sh` found no blocking issues.
+- Repair rounds before acceptance: 1 (the `fix(T-001)` commit after the Codex review).
+- Review findings that changed code: Codex raised 1 P1, 6 P2, 4 P3; 10 fixed. Install now records what it changes in `~/.agent-kit-state` and uninstall reverses only that (P1 foreign `CLAUDE.md`, P2 pre-existing `.bak`, P3 dangling links); missing import and recreated `src/CLAUDE.md` are refusals before any change; timestamped archives; import path follows the checkout; `CDPATH` cleared; visual-explainer check catches any remote URL; explain-diff requires line refs. Not fixed by decision: rollback after a failure partway through install (`--uninstall` recovers). 23 sandbox tests under bash 3.2 cover each scenario. The real install's record was written by hand to match what the first script did.
 - Follow-ups:
-  - `explain-diff`: require a line reference for every "Read in this order" item, or "not read closely".
-  - `~/.codex/config.toml` names `gpt-6.3-astra`, which is not in Codex's model list; Codex checks used `-m gpt-6.2-sol`.
+  - `~/.codex/config.toml` names `gpt-6.3-astra`, which is not in Codex's model list; Codex checks and the review used `-m gpt-6.2-sol`.
   - One-shot skill runs append Claude-only suggestions (`/codex:review`, `/clear`) to their output.
   - Trim feedwise's and xplainn's `AGENTS.md` (T-002, T-003).
 - Defects found after acceptance:

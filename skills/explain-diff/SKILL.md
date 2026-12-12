@@ -39,7 +39,7 @@ user, caller or operator.
 **Read in this order.** A numbered list. Group hunks by idea, not by file.
 Start with what everything else depends on (data model, contract, schema),
 then behavior, then wiring, then tests. For each item: what changed, why,
-and `path:line` references.
+and at least one `path:line` reference.
 
 **Behavior impact.** `before → after` for users, callers, persisted data,
 config and CLI output. Write "none" where there is none.
@@ -55,8 +55,11 @@ behavior working.
 
 ## Rules
 
-- Every claim cites a `path:line`, a commit or a line of the task. If the
-  intent is not evident, write "intent unclear" rather than guessing.
+- Every claim about code cites a `path:line` (new-version line numbers), in
+  every section. Commits, the PR body and the task are cited only for intent.
+  If you did not read a file closely enough to cite lines, say so in that
+  item rather than citing the file alone.
+- If the intent is not evident, write "intent unclear" rather than guessing.
 - Plain words; define a term the first time it appears.
 - Cover trivial changes (formatting, renames, moves) in one line together.
 - For a large change (more than about 15 files or 800 changed lines), explain

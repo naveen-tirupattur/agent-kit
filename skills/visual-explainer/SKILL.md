@@ -33,10 +33,13 @@ repo. Do not commit it unless asked.
    step N shows. Prev/Next buttons and arrow keys are built in. If one
    picture is enough, delete the steps block.
 5. **Check.**
-   - `grep -nE '<(script|link|img|iframe|source)[^>]*(src|href)="(https?:)?//' <file>`
-     finds nothing (links in `<a href>` are fine: they load nothing until clicked).
-   - Open the file in a browser if one is available: the console shows no
-     errors, and every step renders.
+   - `grep -nE '(https?:)?//' <file>` and look at every hit. Only `<a href>`
+     links (they load nothing until clicked) and plain text are allowed: no
+     remote `src`, `href` on `<link>`, CSS `url()` or `@import`, whatever the
+     quoting.
+   - The real test is a browser, if one is available: load the page and step
+     through every step with the network panel open. The only request is the
+     page itself, and the console shows no errors.
 
 ## Rules
 

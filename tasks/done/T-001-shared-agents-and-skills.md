@@ -1,6 +1,6 @@
 # T-001: shared AGENTS.md and two cross-project skills
 
-Status: in review
+Status: done
 
 ## Why
 
@@ -77,4 +77,5 @@ Pre-filled by the agent at handoff; finalized when accepted (write `unknown` rat
   - `~/.codex/config.toml` names `gpt-6.3-astra`, which is not in Codex's model list; Codex checks and the review used `-m gpt-6.2-sol`.
   - One-shot skill runs append Claude-only suggestions (`/codex:review`, `/clear`) to their output.
   - Trim feedwise's and xplainn's `AGENTS.md` (T-002, T-003).
-- Defects found after acceptance:
+- First real run after merge: the install was live before merge; fresh Claude Code and Codex sessions loaded the shared rules and both skills (see Done when).
+- Defects found after acceptance: none yet.

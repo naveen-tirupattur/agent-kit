@@ -33,6 +33,9 @@ wins wherever the two disagree.
 
 ## Tasks (in repos with a `tasks/` folder)
 
+- When a request that needs a task does not say who it is for, why now,
+  what success looks like or the binding constraint, interview me first
+  (the `interview-me` skill) instead of filling the gaps with guesses.
 - One task per logical change: `tasks/T-NNN-<slug>.md`, where NNN is the next
   unused number across `tasks/` and `tasks/done/`. Start from the project's
   `tasks/TEMPLATE.md`, else `~/src/agent-kit/templates/TASK.md`.
@@ -66,6 +69,16 @@ wins wherever the two disagree.
   hostile input at every output it reaches (HTML, Markdown, terminal, logs).
 - Run the narrowest relevant check first, then the full suite. If a check
   cannot run, say why and what remains at risk.
+
+## When something breaks
+
+- Stop adding changes and keep the evidence: the exact error, command and
+  output.
+- Reproduce it first, with a failing test where possible, then narrow down
+  where it fails.
+- Fix the cause, not the symptom, and keep the test as a regression guard.
+- After two failed fix attempts, stop: say what you tried and what you
+  learned, and suggest a second opinion from a different model.
 
 ## Review checks (every diff, your own included)
 

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE</title>
+<style>
+  :root {
+    --bg: #fbfaf8; --surface: #ffffff; --text: #1f2328; --muted: #5d6470;
+    --line: #d5d9de; --accent: #2f6fd6; --accent-soft: #e3edfc;
+    --ok: #1f8a4c; --warn: #b5650d;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --surface: #1e2126; --text: #e6e8eb; --muted: #9aa3ad;
+      --line: #3a3f47; --accent: #6ea2ff; --accent-soft: #1f3150;
+      --ok: #4cc27f; --warn: #e3a04b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 36px 0 12px; }
+  .answer { font-size: 1.1rem; color: var(--muted); margin: 0 0 28px; }
+  code { font-family: var(--mono); font-size: 0.9em; }
+  figure { margin: 0; background: var(--surface); border: 1px solid var(--line);
+           border-radius: 10px; padding: 20px; }
+  figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
+  svg { width: 100%; height: auto; display: block; }
+  /* Diagram vocabulary: use these classes so every page looks the same. */
+  svg .box rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  svg .box text { fill: var(--text); font: 14px system-ui, sans-serif; }
+  svg .box .sub { fill: var(--muted); font-size: 12px; }
+  svg .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  svg .label { fill: var(--muted); font: 12px system-ui, sans-serif; }
+  svg #arrowhead path { fill: var(--muted); }
+  svg [data-step] { transition: opacity .2s; }
+  body.stepping svg [data-step] { opacity: .3; }
+  body.stepping svg [data-step].active { opacity: 1; }
+  svg .box.active rect { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft); }
+  .steps { margin-top: 20px; }
+  .step { display: none; background: var(--surface); border: 1px solid var(--line);
+          border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; }
+  .step.current { display: block; }
+  .step h3 { margin: 0 0 6px; font-size: 1rem; }
+  .nav { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .nav button { font: inherit; padding: 6px 14px; border-radius: 6px; cursor: pointer;
+                border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  .nav button:disabled { opacity: .4; cursor: default; }
+  .nav .count { color: var(--muted); font-size: 0.9rem; }
+  ul.refs { padding-left: 20px; }
+  ul.refs li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TITLE</h1>
+  <p class="answer">ONE-SENTENCE ANSWER to the question this page explains.</p>
+
+  <figure>
+    <svg viewBox="0 0 900 260" role="img" aria-labelledby="diagram-title">
+      <title id="diagram-title">DIAGRAM DESCRIPTION for screen readers</title>
+      <defs>
+        <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z"/>
+        </marker>
+      </defs>
+      <!-- Example: replace with the real diagram. Keep the classes. -->
+      <g class="box" data-step="1">
+        <rect x="40" y="90" width="200" height="72" rx="8"/>
+        <text x="140" y="122" text-anchor="middle">First component</text>
+        <text class="sub" x="140" y="142" text-anchor="middle">path/to/file.py</text>
+      </g>
+      <path class="arrow" data-step="2" d="M240,126 H340" marker-end="url(#arrowhead)"/>
+      <text class="label" data-step="2" x="290" y="114" text-anchor="middle">what flows</text>
+      <g class="box" data-step="2 3">
+        <rect x="350" y="90" width="200" height="72" rx="8"/>
+        <text x="450" y="122" text-anchor="middle">Second component</text>
+        <text class="sub" x="450" y="142" text-anchor="middle">path/to/other.py</text>
+      </g>
+    </svg>
+    <figcaption>ONE-SENTENCE CAPTION saying what the picture shows.</figcaption>
+  </figure>
+
+  <!-- Step-through: delete this block if one picture is enough. -->
+  <div class="steps">
+    <section class="step" data-step="1">
+      <h3>1. STEP TITLE</h3>
+      <p>What happens in this step, with <code>path:line</code> references.</p>
+    </section>
+    <section class="step" data-step="2">
+      <h3>2. STEP TITLE</h3>
+      <p>What happens next.</p>
+    </section>
+    <section class="step" data-step="3">
+      <h3>3. STEP TITLE</h3>
+      <p>The result.</p>
+    </section>
+    <div class="nav">
+      <button type="button" id="prev">← Prev</button>
+      <button type="button" id="next">Next →</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+
+  <h2>Where this lives</h2>
+  <ul class="refs">
+    <li><code>path/to/file.py:42</code> — what is there</li>
+  </ul>
+</main>
+<script>
+  (function () {
+    var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+    if (!steps.length) return;
+    document.body.classList.add('stepping');
+    var marks = document.querySelectorAll('svg [data-step]');
+    var prev = document.getElementById('prev');
+    var next = document.getElementById('next');
+    var count = document.getElementById('count');
+    var i = 0;
+    function show(n) {
+      i = Math.max(0, Math.min(steps.length - 1, n));
+      var id = steps[i].getAttribute('data-step');
+      steps.forEach(function (s, k) { s.classList.toggle('current', k === i); });
+      Array.prototype.forEach.call(marks, function (el) {
+        var on = el.getAttribute('data-step').split(/\s+/).indexOf(id) !== -1;
+        el.classList.toggle('active', on);
+      });
+      prev.disabled = i === 0;
+      next.disabled = i === steps.length - 1;
+      count.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+    }
+    prev.addEventListener('click', function () { show(i - 1); });
+    next.addEventListener('click', function () { show(i + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+    show(0);
+  })();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 name: interview-me
-description: Interview the user to find out what they actually want before a task, plan or code exists, keeping their own thinking in front - context instead of candidate answers, the agent's view only after theirs. Use when a request that needs a task is missing who it is for, why now, what success looks like or the binding constraint, or when the user says "interview me" or "help me think this through". Not for clear or mechanical requests, and not without a live user.
+description: Interview the user to find out what they actually want before a task, plan or code exists, keeping their own thinking in front - context instead of candidate answers, the agent's view only after theirs. Use when a request that needs a task is missing who it is for, why now, what success looks like or the binding constraint, or when the user says "interview me" or "help me think this through". Not for clear or mechanical requests, and not when no person will reply.
 ---
 
 # Interview me
@@ -11,8 +11,8 @@ the thinking; you supply the context and the questions.
 ## When not to run
 
 - The request is clear, mechanical (rename, move, format) or a pure question.
-- No one can answer: scheduled runs, loops, non-interactive mode. Say the
-  request is underspecified and stop.
+- No person will read and reply: scheduled runs, loops, unattended jobs.
+  Say the request is underspecified and stop.
 
 ## 1. Show what is open
 
@@ -54,8 +54,8 @@ ask: "If you didn't have to justify it to anyone, what would you want?"
 
 Once the user has a view and the choice is between concrete alternatives
 (two ways to build it, which of three scopes), you may offer options. Use the
-structured question tool if the agent has one (in Claude Code,
-AskUserQuestion), otherwise lettered options in text:
+structured question tool if the agent has one that allows unranked options
+(in Claude Code, AskUserQuestion), otherwise lettered options in text:
 
 - each option with its tradeoff in one line;
 - no "(Recommended)" label, and no ordering by preference;

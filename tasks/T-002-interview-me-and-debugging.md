@@ -15,7 +15,7 @@ follow one debugging routine.
 1. Shaping a request: drafting a task straight from a vague ask → `interview-me` skill ("answer first, then compare")
    - Opens with what is still open (who, why now, success, constraint), not a guess. Opinion questions come one at a time, in plain text, with context instead of candidate answers: what was found (with sources), what the answer affects, and optional neutral things to weigh.
    - The agent's own read comes only after my answer ("I'd have guessed X because…"), or when I ask. Choices between real alternatives, once I have a view, may use option cards: each with its tradeoff, no "(Recommended)", no preference order, free text always open.
-   - Ends with a restatement in my words (Outcome / Who / Why now / Success / Constraint / Out of scope) and an explicit yes ("whatever you think" is not one); then it drafts the task (in repos with `tasks/`) and stops for approval. It does not run for clear or mechanical requests, or without a live user.
+   - Ends with a restatement in my words (Outcome / Who / Why now / Success / Constraint / Out of scope) and an explicit yes ("whatever you think" is not one); then it drafts the task (in repos with `tasks/`) and stops for approval. It does not run for clear or mechanical requests, or when no person will reply.
 2. Debugging: no rule → a "When something breaks" section in the shared AGENTS.md (about 6 lines)
    - Stop adding changes and keep the evidence; reproduce first, with a failing test where possible; narrow down where it fails; fix the cause, not the symptom; keep the test as a regression guard.
    - After two failed fix attempts, stop, say what was tried, and suggest a second opinion from a different model.
@@ -30,7 +30,7 @@ follow one debugging routine.
 | Interview ends in a task draft, not code | Matches the existing approve-before-build flow | Upstream's hand-off to spec and planning skills |
 | Context, not candidates, while I'm forming an opinion; the agent's read after my answer | Keeps my own thinking instead of anchoring me on a guess; the contrast still sharpens it | Upstream's guess attached to every question; recommended-first option cards |
 | Option cards only for real alternatives, neutral (no recommendation, no preference order) | Fast when I already have a view, without steering | Cards for every question |
-| Structured question tool when the agent has one (Claude Code: AskUserQuestion), plain text otherwise | Works in any agent | Plain text only |
+| Structured question tool when the agent has one that allows unranked options (Claude Code: AskUserQuestion), lettered text otherwise | Works in any agent | Plain text only |
 | Opinion questions one at a time; independent decisions may share a round | Each answer shapes the next question | Batches of up to 3 everywhere |
 | Stop when the open items are answered and the agent could predict my next answers | Ends on understanding, not a count | A fixed number of rounds |
 | Runs automatically for vague requests that need a task, and on "interview me" | Catches guesses before they become a task | Only on request |
@@ -45,7 +45,7 @@ follow one debugging routine.
 ## Contracts & rollback
 
 - Contracts changed: none. Re-running `install.sh` links the new skill and records it.
-- Rollback: revert the commit, then `install.sh --uninstall` and reinstall.
+- Rollback: revert the commits and remove the two `interview-me` links (`~/.claude/skills/interview-me`, `~/.codex/skills/interview-me`). Don't uninstall and reinstall: that would move an edited `~/.claude/CLAUDE.md` aside. A later `install.sh --uninstall` warns about the missing links and carries on.
 
 ## Done when
 
@@ -65,10 +65,10 @@ follow one debugging routine.
 ## Trial record
 
 Pre-filled by the agent at handoff; finalized when accepted (write `unknown` rather than guessing).
-- Agent / model & reviewer: main session Opus 5.5; checks as fresh `claude -p --model sonnet` and `codex exec -m gpt-6.2-sol` sessions. Independent review: not yet run.
+- Agent / model & reviewer: main session Opus 5.5; checks as fresh `claude -p --model sonnet` and `codex exec -m gpt-6.2-sol` sessions. Independent review: Codex `gpt-6.2-sol` via the companion `review --base main --scope branch`.
 - Active time / rough cost: unknown.
-- Repair rounds before acceptance: 0 so far (two skill-wording fixes during the checks, before commit).
-- Review findings that changed code: none yet. Own checks added two rules to the skill: facts must not be turned into directions, and "X doesn't exist" needs the search that showed it.
+- Repair rounds before acceptance: 1 (two skill-wording fixes during the checks, before commit).
+- Review findings that changed code: 3 of 5 (2 P2, 1 P3): option cards only with a tool that allows unranked options (Codex's `request_user_input` requires a recommended option first); the skill stops when no person will reply, not in non-interactive mode; rollback no longer uninstalls and reinstalls. Declined: a behavior test for the debugging rules (P3), so the check proves the rules load, not that agents follow them. Accepted but reverted: narrowing the Tasks rule to interview only when an open question would change what gets built. With it, 0 of 3 vague-request runs used the skill (they guessed or asked their own questions); with the old rule, 2 of 2 did. Open: whether to try another wording. Own checks added two rules to the skill: facts must not be turned into directions, and "X doesn't exist" needs the search that showed it.
 - Notes: the skill is 91 lines, over the plan's 90, because of those two rules.
 - Follow-ups (new `T-NNN` or `AGENTS.md` rule):
   - If the manual interview still feels steered, tighten "What it affects" to name what changes, not the possible values.

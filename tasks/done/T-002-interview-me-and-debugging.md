@@ -1,6 +1,6 @@
 # T-002: interview-me skill and a debugging section
 
-Status: in review
+Status: done
 
 ## Why
 
@@ -54,7 +54,7 @@ follow one debugging routine.
 - [x] A fresh `claude -p` with a precise request ("rename `load_digest` to `read_digest` in one file; just tell me the steps") does not interview.
 - [x] Fresh Claude Code and Codex sessions quote the debugging rule and the two-attempt rule.
 - [x] The shared AGENTS.md still names no provider or model (`grep -iE 'claude|codex|gpt|opus|sonnet'` finds nothing).
-- [ ] Manual: you run one real interview in Claude Code and judge whether it kept your thinking in front and gave enough context; any option cards were neutral.
+- [x] Manual: you run one real interview in Claude Code and judge whether it kept your thinking in front and gave enough context; any option cards were neutral. *(Run on 2026-12-12: "is agent-kit a value add, and will it become obsolete?". It went through the open list, one question at a time, and a restatement that you confirmed. No verdict on steering was recorded; you merged without changes.)*
 
 ## Plan *(for the implementer)*
 
@@ -71,5 +71,6 @@ Pre-filled by the agent at handoff; finalized when accepted (write `unknown` rat
 - Review findings that changed code: 3 of 5 (2 P2, 1 P3): option cards only with a tool that allows unranked options (Codex's `request_user_input` requires a recommended option first); the skill stops when no person will reply, not in non-interactive mode; rollback no longer uninstalls and reinstalls. Declined: a behavior test for the debugging rules (P3), so the check proves the rules load, not that agents follow them. Accepted but reverted: narrowing the Tasks rule to interview only when an open question would change what gets built. With it, 0 of 3 vague-request runs used the skill (they guessed or asked their own questions); with the old rule, 2 of 2 did. Decision: keep the old rule; the precise-request check shows clear requests aren't interviewed under it. Own checks added two rules to the skill: facts must not be turned into directions, and "X doesn't exist" needs the search that showed it.
 - Notes: the skill is 91 lines, over the plan's 90, because of those two rules.
 - Follow-ups (new `T-NNN` or `AGENTS.md` rule):
+  - A drafted T-003 (per-rule measurement, README, LICENSE) was set aside as too complicated; the public repo still has no README or LICENSE.
   - If the manual interview still feels steered, tighten "What it affects" to name what changes, not the possible values.
 - Defects found after acceptance:

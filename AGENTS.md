@@ -102,10 +102,31 @@ then check:
 Review your review-fix diff with the same care. Fix blocking issues or
 report them explicitly.
 
+## Branch names
+
+Use one branch per task. Never commit directly to `main`.
+
+- With a task, use `<type>/t-NNN-<slug>`. Keep all three digits of the task
+  number and use a lowercase `t`, as in `t-006`.
+- Without a task, use `<type>/<slug>`, for example `docs/branch-naming`.
+- Write the slug in lowercase kebab-case. Start the branch name with the
+  change type, replacing any default prefix supplied by a tool.
+
+| Type | Use for | Example |
+| --- | --- | --- |
+| `docs` | Task drafts and documentation | `docs/t-006-floating-magnet` |
+| `feat` | New features | `feat/t-006-floating-magnet` |
+| `fix` | Bug fixes | `fix/t-005-magnet-lab-result-fixes` |
+| `refactor` | Restructuring code without changing behavior | `refactor/lesson-bindings` |
+| `test` | Test-only changes | `test/lesson-progress` |
+| `chore` | Maintenance and cleanup | `chore/t-011-snap-or-scoot-only` |
+
+When an unpublished task draft becomes an approved implementation, rename
+the local branch to match the work. Keep published branch names unless
+the user asks to rename them.
+
 ## Git
 
-- One branch per task, never commits on `main`: `<type>/t-NNN-<slug>`,
-  lowercase kebab-case; without a task, `<type>/<slug>`.
 - Conventional Commits scoped by task: `type(T-NNN): lowercase summary`, with
   types `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Outside a task,
   scope by area: `docs(readme): …`. Pass this format on when delegating.

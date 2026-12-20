@@ -130,6 +130,25 @@ report them explicitly.
 
 Keep published branch names unless the user asks to rename them.
 
+## Parallel sessions
+
+Several sessions may share one repository. Keep each one's work apart:
+
+- The main checkout stays on `main`, and only task-only commits happen there.
+  Never switch it to another branch: other sessions and scheduled jobs use it.
+- Do branch work in a worktree of your own:
+  `git worktree add --no-track -b <branch> .claude/worktrees/<slug> main`.
+- A branch never tracks `origin/main`. Publish it with
+  `git push -u origin <branch>`.
+- Push task-only commits on `main` when I ask, after checking that
+  `git diff --stat origin/main main` touches only `tasks/`. Before opening a
+  PR from a branch that carries unpushed task commits from `main`, ask me to
+  push them, so `git log origin/main..HEAD` lists only this task's commits.
+- After a merge, and with my OK: delete the task's local and remote branch,
+  remove its worktree, then run `git pull --rebase` on `main`.
+- At handoff, list the branches and worktrees this session created and the
+  state of each.
+
 ## Git
 
 - Conventional Commits scoped by task: `type(T-NNN): lowercase summary`, with

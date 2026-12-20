@@ -82,8 +82,9 @@ wins wherever the two disagree.
 
 ## Review checks (every diff, your own included)
 
-Before a handoff or PR, read the full `git diff main...HEAD` line by line,
-then check:
+Read the full `git diff main...HEAD` line by line before a handoff or PR.
+For a direct task commit on `main`, review `git diff --cached` before
+committing and verify that it contains only the intended task records.
 
 1. **The task:** every behavior bullet and detail, not only the checklist.
 2. **State you gate on:** find every writer of a row, column, key or file
@@ -104,8 +105,14 @@ report them explicitly.
 
 ## Branch names
 
-Use one branch per task. Never commit directly to `main`.
-
+- Create and revise task drafts on local `main`. Record my approval there
+  only when I give it. After merge, archive the task there with its trial
+  record. These task-only commits are the only direct commits allowed on
+  `main`. Limit them to the relevant `tasks/T-NNN-<slug>.md` files and
+  their counterparts in `tasks/done/`.
+- Once the approved task is committed, create one branch per task from
+  `main`. Keep implementation, tests, related documentation and progress
+  notes on that branch.
 - With a task, use `<type>/t-NNN-<slug>`. Keep all three digits of the task
   number and use a lowercase `t`, as in `t-006`.
 - Without a task, use `<type>/<slug>`, for example `docs/branch-naming`.
@@ -114,16 +121,14 @@ Use one branch per task. Never commit directly to `main`.
 
 | Type | Use for | Example |
 | --- | --- | --- |
-| `docs` | Task drafts and documentation | `docs/t-006-floating-magnet` |
+| `docs` | Documentation changes | `docs/branch-naming` |
 | `feat` | New features | `feat/t-006-floating-magnet` |
 | `fix` | Bug fixes | `fix/t-005-magnet-lab-result-fixes` |
 | `refactor` | Restructuring code without changing behavior | `refactor/lesson-bindings` |
 | `test` | Test-only changes | `test/lesson-progress` |
 | `chore` | Maintenance and cleanup | `chore/t-011-snap-or-scoot-only` |
 
-When an unpublished task draft becomes an approved implementation, rename
-the local branch to match the work. Keep published branch names unless
-the user asks to rename them.
+Keep published branch names unless the user asks to rename them.
 
 ## Git
 
